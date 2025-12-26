@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[51,)"
+license="MIT"
+
+[[mods]]
+modId="chickenexplosion"
+version="1.0.0"
+displayName="Chicken Explosion Mod"
+description='''
+A fun teaching mod that adds an explosive diamond to make chickens go boom!
+'''
+authors="Uncle and Nephew Programming Team"
+
+[[dependencies.chickenexplosion]]
+    modId="forge"
+    mandatory=true
+    versionRange="[51,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.chickenexplosion]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.21,1.22)"
+    ordering="NONE"
+    side="BOTH"
