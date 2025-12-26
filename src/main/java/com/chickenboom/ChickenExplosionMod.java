@@ -1,7 +1,7 @@
 package com.chickenboom;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -26,7 +26,7 @@ public class ChickenExplosionMod {
             event.register(ForgeRegistries.Keys.ITEMS, helper -> {
                 System.out.println("[ChickenExplosionMod] Registering explosive_diamond");
                 EXPLOSIVE_DIAMOND = new ExplosiveDiamondItem(new Item.Properties());
-                helper.register(ResourceLocation.fromNamespaceAndPath(MOD_ID, "explosive_diamond"), EXPLOSIVE_DIAMOND);
+                helper.register("explosive_diamond", EXPLOSIVE_DIAMOND);
                 System.out.println("[ChickenExplosionMod] Item registered successfully");
             });
         }
@@ -34,9 +34,13 @@ public class ChickenExplosionMod {
         @SubscribeEvent
         public static void onBuildCreativeTab(BuildCreativeModeTabContentsEvent event) {
             System.out.println("[ChickenExplosionMod] BuildCreativeModeTabContentsEvent fired");
+            // Add to all tabs
             if (EXPLOSIVE_DIAMOND != null) {
-                event.accept(EXPLOSIVE_DIAMOND);
-                System.out.println("[ChickenExplosionMod] Added Explosive Diamond to creative tab");
+                event.getEntries().put(
+                    new ItemStack(EXPLOSIVE_DIAMOND),
+                    net.minecraft.world.item.CreativeModeTab.TabVisibility.PARENT_AND_SEARCH_TABS
+                );
+                System.out.println("[ChickenExplosionMod] Added Explosive Diamond to tab");
             }
         }
     }
